@@ -14,6 +14,8 @@
   <arg name="use_site_map" default="false" description="Generate and serve site maps if True. Otherwise supports only building maps."/>
   <arg name="zone_entry_request_timeout" default="30" description="Seconds a zone request waits for reservations before it is refused"/>
   <arg name="zone_reservation_settle_time_ms" default="1000" description="Milliseconds to wait for a zone's reservations before choosing"/>
+  <arg name="use_lift_manager" default="false" description="Run rmf_lift_manager instead of lift_supervisor"/>
+  <arg name="lift_manager_config" default="$(find-pkg-share rmf_lift_manager)/config/lift_config.yaml" description="Parameter file for rmf_lift_manager"/>
   <arg name="zone_pool_idle_timeout" default="30" description="Seconds a zone sits unwanted before its reservations are handed back"/>
 
   <!-- Traffic Schedule  -->
@@ -59,8 +61,16 @@
   </group>
 
   <!-- Lift Supervisor -->
-  <group>
+  <group unless="$(var use_lift_manager)">
     <node pkg="rmf_fleet_adapter" exec="lift_supervisor">
+      <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node>
+  </group>
+
+  <!-- Lift Manager (replaces Lift Supervisor) -->
+  <group if="$(var use_lift_manager)">
+    <node pkg="rmf_lift_manager" exec="lift_manager" output="both">
+      <param from="$(var lift_manager_config)"/>
       <param name="use_sim_time" value="$(var use_sim_time)"/>
     </node>
   </group>
