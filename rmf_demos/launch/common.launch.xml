@@ -15,6 +15,8 @@
   <arg name="zone_entry_request_timeout" default="30" description="Seconds a zone request waits for reservations before it is refused"/>
   <arg name="zone_reservation_settle_time_ms" default="1000" description="Milliseconds to wait for a zone's reservations before choosing"/>
   <arg name="zone_pool_idle_timeout" default="30" description="Seconds a zone sits unwanted before its reservations are handed back"/>
+  <arg name="use_simulated_lift_controller" default="false" description="Launch the simulated lift controller to allocate simulated lifts for LiftSelectRequests"/>
+  <arg name="lift_confirmation_timeout" default="5.0" description="Seconds the simulated lift controller holds a lift reservation awaiting confirmation"/>
 
   <!-- Traffic Schedule  -->
   <node pkg="rmf_traffic_ros2" exec="rmf_traffic_schedule" output="both" name="rmf_traffic_schedule_primary">
@@ -96,11 +98,11 @@
   </group>
 
   <!-- Simulated Lift Controller, allocates simulated lifts for LiftSelectRequests -->
-  <!-- <group if="$(var use_simulated_lift_controller)">
+  <group if="$(var use_simulated_lift_controller)">
     <node pkg="rmf_simulation_lift_controller" exec="simulated_lift_controller" output="both">
       <param name="use_sim_time" value="$(var use_sim_time)"/>
       <param name="confirmation_timeout" value="$(var lift_confirmation_timeout)"/>
     </node>
-  </group> -->
+  </group>
 
 </launch>
