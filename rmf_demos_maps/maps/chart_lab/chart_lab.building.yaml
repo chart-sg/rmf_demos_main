@@ -335,6 +335,7 @@ levels:
 lifts:
   Lift1:
     depth: 2
+    door_open_time: 120
     doors:
       lift1_door:
         door_type: 2
@@ -356,6 +357,7 @@ lifts:
     yaw: 0
   Lift2:
     depth: 2
+    door_open_time: 120
     doors:
       lift2_door:
         door_type: 2
